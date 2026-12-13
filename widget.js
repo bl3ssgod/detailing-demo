@@ -5,6 +5,8 @@
  */
 (function () {
   'use strict';
+  // The optional loopback server sets this flag. Static copies stay offline.
+  const localRelay = '';
 
   if (window.__ECM_WIDGET_INITIALIZED__) return;
   window.__ECM_WIDGET_INITIALIZED__ = true;
@@ -1322,6 +1324,7 @@
         </div>
       </div>
 
+      <p style="font:12px/1.5 system-ui;margin:4px 12px">Демо. Используйте вымышленные контакты.</p>
       <div class="ecm-footer">
         <input type="text" class="ecm-input" placeholder="Модель авто или вопрос..." aria-label="Сообщение">
         <button type="button" class="ecm-send" title="Отправить" aria-label="Отправить">${SVG_SEND}</button>
@@ -2736,7 +2739,7 @@
 
     if (isLeadershipQuery(text)) {
       return finalizeBotResult({
-        text: `Оставьте, пожалуйста, имя и номер телефона (или @ник в Telegram) — управляющий студии перезвонит вам в течение 10–15 минут.\n\nТакже доступен дежурный номер: +7 (999) 000-00-00 (ежедневно 10:00–21:00).`
+        text: `Оставьте, пожалуйста, имя и номер телефона (или @ник в Telegram) — управляющий студии перезвонит вам в течение 10–15 минут.\n\nДля демонстрации используйте вымышленный контакт.`
       }, 'leadership');
     }
 
@@ -3561,7 +3564,7 @@
 
   async function queryAi(promptText, chatHistory, contactInfo) {
     const isLocal = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
-    if (isLocal) {
+    if (isLocal && !localRelay) {
       try {
         const ctrl = new AbortController();
         const tid = setTimeout(() => ctrl.abort(), 1400);
@@ -3593,75 +3596,18 @@
     return getSmartFallback(promptText, contactInfo);
   }
 
-  let lastSyncedContactKey = null;
-  let lastSyncedTime = 0;
-
-  function syncLeadToExternalServices(leadData) {
-    if (!leadData) return;
-    const contactKey = `${leadData.phone || leadData.tg_username || leadData.contactDisplay}_${leadData.car}_${leadData.service}`;
-    const now = Date.now();
-    if (lastSyncedContactKey === contactKey && (now - lastSyncedTime) < 15000) return;
-    lastSyncedContactKey = contactKey;
-    lastSyncedTime = now;
-
-    const GOOGLE_SHEETS_URL = "";
-    const TG_BOT_TOKEN = "";
-    const TG_ADMIN_ID = 0;
-
+  async function syncLeadToExternalServices(leadData) {
+    if (localRelay !== 'send' || !window.confirm('Передать тестовую заявку в настроенные сервисы? Используйте только вымышленные контакты.')) return;
     try {
-      const sheetPayload = {
-        action: "create",
-        id: String(Date.now()).slice(-6),
-        created_at: new Date().toLocaleString("ru-RU"),
-        company: STUDIO_CONFIG.company_name || "Detailing Lab",
-        client: leadData.client || "Посетитель сайта",
-        service: leadData.service || "Детейлинг-комплекс",
-        price: leadData.price || "По прайсу",
-        day: leadData.slot || "По согласованию",
-        time_slot: leadData.slot || "По согласованию",
-        phone: leadData.phone || "",
-        tg_username: leadData.tg_username || "",
-        status: "Ожидает подтверждения"
-      };
-
-      fetch(GOOGLE_SHEETS_URL, {
-        method: "POST",
-        mode: "no-cors",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify(sheetPayload)
-      }).catch(err => console.warn("[ECM Widget] Google Sheets sync notice:", err));
-    } catch (e) {
-      console.warn("[ECM Widget] Google Sheets sync error:", e);
-    }
-
-    try {
-      const cardText = `🔔 <b>НОВАЯ ЗАЯВКА ИЗ ВЕБ-ВИДЖЕТА (САЙТ)</b>\n` +
-        `━━━━━━━━━━━━━━━\n` +
-        `🏢 <b>Филиал:</b> ${STUDIO_CONFIG.company_name || "Detailing Lab"}\n` +
-        `👤 <b>Клиент:</b> ${leadData.client || "Посетитель сайта"}\n` +
-        `🚗 <b>Автомобиль:</b> ${leadData.car || "Уточняется"}\n` +
-        `🛠 <b>Услуги:</b> ${leadData.service || "Детейлинг-комплекс"}\n` +
-        `💰 <b>Предварительная сумма:</b> ${leadData.price || "По согласованию"}\n` +
-        `📅 <b>Время / Запись:</b> <b>${leadData.slot || "По согласованию"}</b>\n` +
-        `📞 <b>Контакты клиента:</b> <code>${leadData.phone || leadData.contactDisplay || "Не указан"}</code>\n` +
-        `🌐 <b>Источник:</b> Демо-стенд (веб-виджет)\n` +
-        `━━━━━━━━━━━━━━━\n` +
-        `<i>✅ Заявка сохранена в Google Таблицу и передана вам!</i>`;
-
-      fetch(`https://api.telegram.org/bot${TG_BOT_TOKEN}/sendMessage`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          chat_id: TG_ADMIN_ID,
-          text: cardText,
-          parse_mode: "HTML"
-        })
-      }).catch(err => console.warn("[ECM Widget] Telegram notify notice:", err));
-    } catch (e) {
-      console.warn("[ECM Widget] Telegram notify error:", e);
+      const result = await fetch('/api/demo-lead', {
+        method: 'POST', headers: {'Content-Type':'application/json'},
+        body: JSON.stringify(leadData)
+      });
+      if (!result.ok) throw new Error();
+    } catch {
+      window.alert('Отправка не подтверждена. Перед повтором проверьте тестовые сервисы.');
     }
   }
-
   function appendStreamBotShell(streamEl) {
     if (!streamEl) return null;
     const msgRow = document.createElement('div');

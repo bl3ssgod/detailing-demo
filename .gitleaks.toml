@@ -1,0 +1,17 @@
+[extend]
+useDefault = true
+
+[[rules]]
+id = "demo-telegram-token"
+description = "Telegram bot credential"
+regex = '''\b[0-9]{6,15}:[A-Za-z0-9_-]{33,}\b'''
+
+[[rules]]
+id = "demo-script-deployment"
+description = "Private Apps Script deployment address"
+regex = '''script\.google\.com/macros/s/[A-Za-z0-9_-]{24,}'''
+
+[[rules]]
+id = "demo-embedded-base64"
+description = "Review embedded base64 in executable code"
+regex = '''atob\(\s*["'][A-Za-z0-9+/]{35,}={0,2}["']'''

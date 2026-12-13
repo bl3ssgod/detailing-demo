@@ -2,7 +2,6 @@
 venv/
 .venv/
 __pycache__/
-*.py
 *.pyc
 *.pyo
 *.db
@@ -17,3 +16,23 @@ _site/
 Thumbs.db
 *.log
 *.tmp
+
+# Local configuration, credentials and data exports
+.env
+.env.*
+*.env
+!.env.example
+.envrc
+*.key
+*.pem
+*.p12
+*.pfx
+credentials*.json
+*service-account*.json
+*service_account*.json
+secrets/
+*.sqlite
+*.db-*
+*.sqlite*-*
+*.csv
+*.xlsx

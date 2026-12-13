@@ -1478,10 +1478,10 @@
   <section class="sheets-live-section reveal-block" id="live-leads">
     <div class="container">
       <div class="section-header">
-        <div class="section-kicker">CRM-синхронизация в реальном времени</div>
-        <h2 class="section-title">Живая база заявок (Google Sheets)</h2>
+        <div class="section-kicker">Демонстрационная CRM</div>
+        <h2 class="section-title">Пример журнала заявок</h2>
         <p class="section-desc">
-          Каждое обращение из виджета и Telegram рассчитывается по прайсу и попадает в рабочую таблицу студии. Отправьте запрос в виджете выше — запись обновится здесь.
+          Попробуйте виджет с вымышленными данными. Пример заявки появится здесь, в этой вкладке.
         </p>
       </div>
 
@@ -1489,25 +1489,10 @@
         <div class="sheets-topbar">
           <div class="sheets-live-indicator">
             <span class="sheets-live-dot"></span>
-            <span id="sheetsStatusText">Синхронизация с Google Sheets · Обновляется автоматически</span>
+            <span id="sheetsStatusText">Демоданные · Только в этой вкладке</span>
           </div>
           <div class="sheets-actions">
             <span class="sheets-counter-pill" id="sheetsRowCount">Заявок: 8</span>
-            <a href="https://docs.google.com/spreadsheets/d/1caKiJoxonUfVRoBLRiSxWbXJMFThuTOQataS7nGCA3o/edit?gid=0#gid=0" id="sheetsExternalLink" target="_blank" rel="noopener noreferrer" class="sheets-open-link-btn" title="Открыть Google Таблицу онлайн">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                <polyline points="14 2 14 8 20 8"></polyline>
-                <line x1="16" y1="13" x2="8" y2="13"></line>
-                <line x1="16" y1="17" x2="8" y2="17"></line>
-              </svg>
-              <span>Открыть таблицу ↗</span>
-            </a>
-            <button type="button" class="sheets-refresh-btn" id="sheetsManualRefreshBtn" title="Обновить вручную">
-              <svg class="refresh-icon" id="sheetsRefreshIcon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21.5 2v6h-6M2.5 22v-6h6M2 11.5a10 10 0 0 1 18.8-4.3M22 12.5a10 10 0 0 1-18.8 4.3"/>
-              </svg>
-              <span>Обновить</span>
-            </button>
           </div>
         </div>
 
@@ -1529,8 +1514,8 @@
         </div>
 
         <div class="sheets-card-footer">
-          <span>Передача данных в реальном времени без ручного копирования</span>
-          <span>Google Sheets v4 · YClients · Webhook</span>
+          <span>Записи сбрасываются при обновлении страницы</span>
+          <span>Демонстрационный режим</span>
         </div>
       </div>
     </div>
@@ -1696,7 +1681,7 @@
         <span>© 2026 Detailing Lab · Демонстрационный стенд онлайн-записи</span>
       </div>
       <div class="footer-links">
-        <span>г. Москва, ул. Примерная, 10 · +7 (999) 000-00-00</span>
+        <span>г. Москва, ул. Примерная, 10 · +7 (XXX) XXX-XX-XX</span>
         <a href="./privacy.html">Политика конфиденциальности</a>
       </div>
     </div>
@@ -1807,14 +1792,13 @@
   </script>
 
   <script>
-    const GOOGLE_SHEETS_CSV_URL = 'https://docs.google.com/spreadsheets/d/1caKiJoxonUfVRoBLRiSxWbXJMFThuTOQataS7nGCA3o/gviz/tq?tqx=out:csv&gid=0';
 
     const INITIAL_DEMO_LEADS = [
       {
-        id: 'lead-real-max',
+        id: 'lead-demo',
         time: 'Сегодня, 14:00',
-        client: 'Максим',
-        contact: '+7 999 •••-45-67 (Telegram)',
+        client: 'Клиент 1',
+        contact: 'Демоконтакт',
         car: 'Mercedes G-Class',
         service: 'Комплексная химчистка салона + антидождь (в подарок)',
         price: '18 000 ₽',
@@ -1826,8 +1810,8 @@
       {
         id: 'lead-1',
         time: 'Сегодня, 01:24',
-        client: 'Александр',
-        contact: '+7 916 •••-42-10',
+        client: 'Клиент 2',
+        contact: 'Демоконтакт',
         car: 'BMW X5 (G05)',
         service: 'Оклейка зон риска PPF + керамика кузова',
         price: '98 000 ₽',
@@ -1839,8 +1823,8 @@
       {
         id: 'lead-2',
         time: 'Сегодня, 00:48',
-        client: 'Михаил',
-        contact: 'WhatsApp',
+        client: 'Клиент 3',
+        contact: 'Демоконтакт',
         car: 'Zeekr 001',
         service: 'Комплексная нанокерамика 9H (3 слоя) + антидождь',
         price: '65 000 ₽',
@@ -1852,8 +1836,8 @@
       {
         id: 'lead-3',
         time: 'Вчера, 23:15',
-        client: 'Денис В.',
-        contact: '@denis_v (Telegram)',
+        client: 'Клиент 4',
+        contact: 'Демоконтакт',
         car: 'Porsche Cayenne',
         service: 'Восстановительная полировка кузова + антидождь',
         price: '43 000 ₽',
@@ -1865,8 +1849,8 @@
       {
         id: 'lead-4',
         time: 'Вчера, 22:40',
-        client: 'Роман К.',
-        contact: '+7 903 •••-11-85',
+        client: 'Клиент 5',
+        contact: 'Демоконтакт',
         car: 'Mercedes E-Class (W213)',
         service: 'Оклейка кузова матовым полиуретаном SunTek',
         price: '165 000 ₽',
@@ -1878,8 +1862,8 @@
       {
         id: 'lead-5',
         time: 'Вчера, 21:05',
-        client: 'Артем',
-        contact: 'Расчёт сметы',
+        client: 'Клиент 6',
+        contact: 'Демоконтакт',
         car: 'Li Auto L9',
         service: 'Химчистка салона с разбором + озонация + керамика кожи',
         price: '38 000 ₽',
@@ -1891,8 +1875,8 @@
       {
         id: 'lead-6',
         time: 'Вчера, 20:12',
-        client: 'Сергей Николаевич',
-        contact: '+7 925 •••-77-34',
+        client: 'Клиент 7',
+        contact: 'Демоконтакт',
         car: 'Audi Q8',
         service: 'Керамика 9H + бронирование фар и порогов',
         price: '55 000 ₽',
@@ -1904,8 +1888,8 @@
       {
         id: 'lead-7',
         time: 'Вчера, 19:30',
-        client: 'Константин',
-        contact: '@kostya_m (Telegram)',
+        client: 'Клиент 8',
+        contact: 'Демоконтакт',
         car: 'BMW 5 (F10)',
         service: 'Восстановительная полировка + керамика 9H',
         price: '43 000 ₽',
@@ -1916,67 +1900,7 @@
       }
     ];
 
-    const LEADS_STORAGE_KEY = 'detailing_live_crm_leads_v3';
-
-    function loadSavedLeads() {
-      try {
-        const raw = localStorage.getItem(LEADS_STORAGE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
-        }
-      } catch (e) {}
-      return [...INITIAL_DEMO_LEADS];
-    }
-
-    function saveLeads(leads) {
-      try {
-        localStorage.setItem(LEADS_STORAGE_KEY, JSON.stringify(leads.slice(0, 10)));
-      } catch (e) {}
-    }
-
-    let currentLeadsList = loadSavedLeads();
-    let knownLeadSignatures = new Set(INITIAL_DEMO_LEADS.map(l => l.car + l.service + l.price));
-    let pollingTimerId = null;
-    const POLL_INTERVAL_MS = 4000;
-
-    function parseCSV(text) {
-      const lines = [];
-      let row = [];
-      let inQuotes = false;
-      let curVal = '';
-
-      for (let i = 0; i < text.length; i++) {
-        const char = text[i];
-        const nextChar = text[i + 1];
-
-        if (char === '"') {
-          if (inQuotes && nextChar === '"') {
-            curVal += '"';
-            i++;
-          } else {
-            inQuotes = !inQuotes;
-          }
-        } else if (char === ',' && !inQuotes) {
-          row.push(curVal.trim());
-          curVal = '';
-        } else if ((char === '\r' || char === '\n') && !inQuotes) {
-          if (char === '\r' && nextChar === '\n') i++;
-          row.push(curVal.trim());
-          if (row.some(c => c.length > 0)) lines.push(row);
-          row = [];
-          curVal = '';
-        } else {
-          curVal += char;
-        }
-      }
-      if (curVal.length > 0 || row.length > 0) {
-        row.push(curVal.trim());
-        if (row.some(c => c.length > 0)) lines.push(row);
-      }
-      return lines;
-    }
-
+    const currentLeadsList = [...INITIAL_DEMO_LEADS];
     function escapeHtml(str) {
       if (!str) return '';
       return String(str)
@@ -2006,7 +1930,7 @@
         const statusClass = isConfirmed ? 'status-confirmed' : 'status-new';
 
         return `
-          <tr class="${isNew ? 'sheet-row-new' : ''}" data-lead-id="${lead.id}">
+          <tr class="${isNew ? 'sheet-row-new' : ''}" data-lead-id="${escapeHtml(lead.id)}">
             <td class="sheet-time">${escapeHtml(lead.time)}</td>
             <td>
               <div class="sheet-client">${escapeHtml(lead.client)}</div>
@@ -2031,101 +1955,6 @@
       }).join('');
     }
 
-    async function fetchSheetsData(isManual = false) {
-      const statusText = document.getElementById('sheetsStatusText');
-      const refreshIcon = document.getElementById('sheetsRefreshIcon');
-
-      if (isManual && refreshIcon) {
-        refreshIcon.classList.add('is-spinning');
-      }
-
-      if (!GOOGLE_SHEETS_CSV_URL) {
-        if (isManual) {
-          if (statusText) statusText.textContent = 'Синхронизировано · Тестовый режим CRM';
-          setTimeout(() => {
-            if (refreshIcon) refreshIcon.classList.remove('is-spinning');
-            if (statusText) statusText.textContent = 'Синхронизация с Google Sheets · Обновляется автоматически';
-          }, 700);
-        }
-        return;
-      }
-
-      try {
-        const cacheBust = `${GOOGLE_SHEETS_CSV_URL.includes('?') ? '&' : '?'}_t=${Date.now()}`;
-        const response = await fetch(GOOGLE_SHEETS_CSV_URL + cacheBust, {
-          headers: { 'Accept': 'text/csv, text/plain, */*' },
-          cache: 'no-store'
-        });
-
-        if (!response.ok) throw new Error(`HTTP error ${response.status}`);
-
-        const csvText = await response.text();
-        const rows = parseCSV(csvText);
-
-        if (rows.length > 1) {
-          const dataRows = rows.slice(1);
-          const newLeads = [];
-          const newLeadIds = new Set();
-
-          dataRows.forEach((cols, idx) => {
-            if (cols.length < 3) return;
-            const lead = {
-              id: `sheet-${idx}-${cols[0] || ''}`,
-              time: cols[0] || 'Сегодня',
-              client: cols[1] || 'Клиент',
-              contact: cols[2] || '',
-              car: cols[3] || 'Автомобиль',
-              service: cols[4] || 'Детейлинг-услуга',
-              price: cols[5] || 'По запросу',
-              source: cols[6] || 'Виджет на сайте',
-              sourceType: /telegram|тг/i.test(cols[6] || '') ? 'telegram' : 'widget',
-              status: cols[7] || 'Новая заявка',
-              statusType: /подтвержд|забронирован/i.test(cols[7] || '') ? 'confirmed' : 'new'
-            };
-
-            const signature = lead.car + lead.service + lead.price;
-            if (!knownLeadSignatures.has(signature)) {
-              newLeadIds.add(lead.id);
-              knownLeadSignatures.add(signature);
-            }
-
-            newLeads.push(lead);
-          });
-
-          if (newLeads.length > 0) {
-            currentLeadsList = newLeads.slice(0, 10);
-            renderSheetsTable(currentLeadsList, newLeadIds);
-          }
-
-          if (statusText) {
-            statusText.textContent = 'Google Sheets подключена · Обновление в реальном времени';
-          }
-        }
-      } catch (err) {
-        if (statusText) {
-          statusText.textContent = 'Синхронизация с CRM активна · Локальный резерв';
-        }
-      } finally {
-        if (refreshIcon) {
-          setTimeout(() => refreshIcon.classList.remove('is-spinning'), 600);
-        }
-      }
-    }
-
-    function startSheetsPolling() {
-      if (pollingTimerId) clearInterval(pollingTimerId);
-      pollingTimerId = setInterval(() => {
-        if (document.visibilityState === 'visible') {
-          fetchSheetsData(false);
-        }
-      }, POLL_INTERVAL_MS);
-    }
-
-    const manualRefreshBtn = document.getElementById('sheetsManualRefreshBtn');
-    if (manualRefreshBtn) {
-      manualRefreshBtn.addEventListener('click', () => fetchSheetsData(true));
-    }
-
     window.addEventListener('ecm-lead-created', (e) => {
       const detail = e.detail || {};
       const now = new Date();
@@ -2144,7 +1973,7 @@
         if (detail.contact && !/онлайн-диалог/i.test(detail.contact)) {
           currentLeadsList[existingIndex].contact = detail.contact;
         }
-        saveLeads(currentLeadsList);
+
         renderSheetsTable(currentLeadsList, new Set([sessionLeadId]));
       } else {
         const newLead = {
@@ -2164,23 +1993,22 @@
         currentLeadsList.unshift(newLead);
         while (currentLeadsList.length > 8) currentLeadsList.pop();
 
-        saveLeads(currentLeadsList);
         renderSheetsTable(currentLeadsList, new Set([sessionLeadId]));
       }
 
       const statusText = document.getElementById('sheetsStatusText');
       if (statusText) {
-        statusText.textContent = 'Данные расчёта синхронизированы с таблицей';
+        statusText.textContent = 'Расчёт добавлен в демотаблицу';
         setTimeout(() => {
-          statusText.textContent = 'Синхронизация с Google Sheets · Обновляется автоматически';
+          statusText.textContent = 'Демоданные · Только в этой вкладке';
         }, 4000);
       }
     });
 
     renderSheetsTable(currentLeadsList);
-    startSheetsPolling();
+
   </script>
 
-  <script src="./widget.js?v=20261125-3" data-studio="default"></script>
+  <script src="./widget.js?v=local-demo-1" data-studio="default"></script>
 </body>
 </html>
