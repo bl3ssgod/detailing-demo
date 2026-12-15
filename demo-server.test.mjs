@@ -20,7 +20,7 @@ async function fixture(t,env={},fail=false) {
 }
 const sample={service:'Пример',phone:'+0000000000'};
 const settings={DEMO_SEND_LEADS:'1', TG_BOT_TOKEN:['000','fixture'].join(':'), TG_ADMIN_ID:'0',
-  SHEETS_WEBHOOK_SECRET:'fixture'.repeat(6),
+  SHEETS_WEBHOOK_SECRET:('fixture').repeat(6),
   GOOGLE_SHEETS_URL:['https://script.google.com','macros/s','sample','exec'].join('/')};
 
 test('defaults to offline and serves only public assets',async t=>{

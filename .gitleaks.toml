@@ -2,6 +2,27 @@
 useDefault = true
 
 [[rules]]
+id = "audit-telegram-token"
+description = "Telegram bot token format"
+regex = '''\b[0-9]{6,16}:[A-Za-z0-9_-]{30,50}\b'''
+
+[[rules]]
+id = "audit-google-apps-script-url"
+description = "Google Apps Script deployment URL"
+regex = '''https?://script\.google\.com/(?:macros|a/macros/[^/\s]+)/s/[A-Za-z0-9_-]{25,}/exec\b'''
+
+[[rules]]
+id = "audit-database-url-password"
+description = "Database connection URL with a password"
+regex = '''(?i)\b(?:postgres(?:ql)?(?:\+[a-z0-9]+)?|mysql(?:\+[a-z0-9]+)?|mariadb|mongodb(?:\+srv)?|redis(?:s)?|amqps?|mssql)://[^\s/@:]+:([^\s/@]+)@'''
+secretGroup = 1
+
+[[rules]]
+id = "audit-quoted-credential"
+description = "Quoted or environment credential assignment"
+regex = '''(?im)\b(?:[a-z0-9]*[_-])*(?:password|passwd|passphrase|api[_-]?key|client[_-]?secret|bot[_-]?token|access[_-]?token|secret[_-]?key|webhook[_-]?secret)["']?\s*(?:=|:)\s*(?:["']([^"'\r\n]{3,})["']|([a-z0-9][a-z0-9_!@.$%/+~^-]{3,})[\t ]*(?:#.*)?$)'''
+
+[[rules]]
 id = "demo-telegram-token"
 description = "Telegram bot credential"
 regex = '''\b[0-9]{6,15}:[A-Za-z0-9_-]{33,}\b'''
